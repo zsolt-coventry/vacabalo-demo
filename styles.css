@@ -124,14 +124,17 @@ p + p {
 .hero {
   display: grid;
   grid-template-columns: minmax(18rem, 0.9fr) minmax(0, 1.15fr);
-  min-height: 100svh;
+  height: 100svh;
+  max-height: 100svh;
   align-items: stretch;
+  overflow: hidden;
 }
 
 .hero__copy {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-height: 0;
   padding: calc(6.5rem + 1vw) var(--gutter) 2.5rem;
   max-width: 34rem;
   animation: rise 0.9s ease both;
@@ -168,7 +171,8 @@ p + p {
 
 .hero__visual {
   position: relative;
-  min-height: 70svh;
+  min-height: 0;
+  height: 100%;
   overflow: hidden;
   animation: fade 1.2s ease both;
 }
@@ -457,7 +461,9 @@ p + p {
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
-    min-height: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   .hero__copy {
@@ -471,6 +477,7 @@ p + p {
     order: 1;
     min-height: 68vw;
     max-height: 34rem;
+    height: auto;
   }
 
   .site-header {
